@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <title>Frequência - EduControl</title>
 <link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,6 @@ async function carregar() {
         <tr><td>${f.id_historico}</td><td>${f.aluno}</td><td>${f.data.split('T')[0]}</td>
         <td>${f.hora_entrada||'—'}</td><td>${f.hora_saida||'—'}</td><td>${f.status_presenca}</td></tr>
     `).join('') || '<tr><td colspan="6">Nenhum registro.</td></tr>';
-    
     document.querySelector('#select-aluno-freq').innerHTML = '<option value="">Selecione...</option>' + 
         alunos.map(a => `<option value="${a.id_aluno}">${a.nome}</option>`).join('');
 }

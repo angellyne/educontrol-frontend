@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <title>Matrículas - EduControl</title>
 <link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -37,7 +39,6 @@ async function carregar() {
     document.querySelector('#tabela-matriculas tbody').innerHTML = matriculas.map(m => `
         <tr><td>${m.numero_matricula}</td><td>${m.aluno}</td><td>${m.status}</td></tr>
     `).join('') || '<tr><td colspan="3">Nenhuma matrícula emitida.</td></tr>';
-    
     document.querySelector('#select-aluno-matricula').innerHTML = '<option value="">Selecione...</option>' + 
         alunos.map(a => `<option value="${a.id_aluno}">${a.nome}</option>`).join('');
 }

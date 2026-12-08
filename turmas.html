@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <title>Turmas - EduControl</title>
 <link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -44,7 +45,7 @@ async function carregar() {
 }
 async function salvarTurma() {
     const f = document.querySelector('#form-turma');
-    // Correção do professor: envia ano_letivo corretamente
+    // Correção do campo: ano_letivo
     await post('/turmas', { serie: f.serie.value, ano_letivo: f.ano.value, chamada: f.chamada.value, capacidade: f.capacidade.value });
     alert("Salvo!"); f.reset(); carregar();
 }

@@ -1,19 +1,15 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Dashboard - EduControl</title>
 <link rel="stylesheet" href="style.css" />
-<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-
 <header class="topbar">
-  <div class="brand">
-    <span class="logo">🎓</span>
-    <h1>EduControl <small>v2.0</small></h1>
-  </div>
+  <div class="brand"><span class="logo">🎓</span><h1>EduControl <small>v2.0</small></h1></div>
   <nav class="tabs">
     <a class="tab active" href="index.html">Dashboard</a>
     <a class="tab" href="escolas.html">Escolas &amp; Docentes</a>
@@ -24,18 +20,8 @@
     <a class="tab" href="frequencia.html">Frequência</a>
   </nav>
 </header>
-
 <main>
-  <section class="hero-banner banner-criancas">
-    <div class="hero-content">
-      <span class="hero-tag">Sistema de Gestão Escolar</span>
-      <h2 class="hero-title">Educação que transforma.</h2>
-      <p class="hero-subtitle">Controle escolas, professores, turmas e alunos em um só lugar.</p>
-    </div>
-  </section>
-
   <h2>Painel Geral</h2>
-  
   <div class="cards">
     <div class="card"><span id="stat-escolas">0</span><p>Escolas</p></div>
     <div class="card"><span id="stat-professores">0</span><p>Professores</p></div>
@@ -44,40 +30,19 @@
     <div class="card"><span id="stat-alunos">0</span><p>Alunos</p></div>
     <div class="card"><span id="stat-matriculas">0</span><p>Matrículas</p></div>
   </div>
-  
-  <p class="hint">SLA esperado: 99,8% • Dados salvos no MySQL via API</p>
 </main>
-
 <script>
 (async () => {
-  try {
-    // Faz requisições em paralelo usando a função get do app.js (fetch)
-    const [escolas, professores, disciplinas, turmas, alunos] = await Promise.all([
-      get('/escolas').catch(() => []),
-      get('/professores').catch(() => []),
-      get('/disciplinas').catch(() => []),
-      get('/turmas').catch(() => []),
-      get('/alunos').catch(() => [])
-    ]);
-    
-    // Função para atualizar os números na tela
-    const set = (id, v) => { 
-        const el = document.getElementById(id); 
-        if(el) el.textContent = v; 
-    };
-    
-    set('stat-escolas', escolas.length);
-    set('stat-professores', professores.length);
-    set('stat-disciplinas', disciplinas.length);
-    set('stat-turmas', turmas.length);
-    set('stat-alunos', alunos.length);
-    set('stat-matriculas', 0); // Como ainda não temos rota, deixamos 0
-    
-  } catch(e){
-    console.error(e);
-  }
+    try {
+        const [escolas, professores, disciplinas, turmas, alunos, matriculas] = await Promise.all([
+            get('/escolas'), get('/professores'), get('/disciplinas'), get('/turmas'), get('/alunos'), get('/matriculas')
+        ]);
+        const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+        set('stat-escolas', escolas.length); set('stat-professores', professores.length);
+        set('stat-disciplinas', disciplinas.length); set('stat-turmas', turmas.length);
+        set('stat-alunos', alunos.length); set('stat-matriculas', matriculas.length);
+    } catch(e) { console.error("Erro no dashboard", e); }
 })();
 </script>
-
 </body>
 </html>
